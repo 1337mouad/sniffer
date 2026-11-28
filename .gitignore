@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tooling
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Captures stay out of git: your own can contain private traffic, and the public
+# samples in tests/captures/ have no stated license (see tests/captures/README.md;
+# tests that need them skip when they're missing).
+*.pcap
+*.pcapng
+*.cap
+
+# Local planning notes
+PLAN.md

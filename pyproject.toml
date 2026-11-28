@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sniffer"
+version = "0.1.0"
+description = "A customizable Wireshark-style packet sniffer for Windows"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.10"]
+crypto = ["cryptography>=42"]  # decrypting QUIC Initial packets, reading certificates
+dev = ["pytest>=8", "ruff>=0.6", "cryptography>=42"]
+build = ["pyinstaller>=6.10"]  # the Windows .exe (packaging/build.py)
+
+[project.scripts]
+sniffer = "sniffer.cli:main"
+
+[project.gui-scripts]
+sniffer-gui = "sniffer.ui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"sniffer.ui" = ["resources/*.png", "resources/*.ico"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["npcap: needs Npcap installed (skipped otherwise)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-local-folder = ["fakes", "packets", "loopback", "conversation", "tcp_scenario", "tls_messages", "mmdb_writer"]
